@@ -6,9 +6,9 @@ Provides a framework for structured Shell configuration.
 ### Installation
 
 ```bash
-mkdir -p ~/.zsh 
+mkdir -p ${HOME}/.zsh 
 git clone https://github.com/TimPrivat/ZSH-Config.git ~/.zsh/ZSH-Config
-~/.zsh/ZSH-Config/install.sh
+${HOME}/.zsh/ZSH-Config/install.sh
 ```
 
 **This will install**

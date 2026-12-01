@@ -3,7 +3,7 @@ export zsh_config_dir="${HOME}/.zsh/ZSH-Config"
 runtime="${runtime:-desktop}" 
 locale="${locale:-en_US.UTF-8}" 
 
-packages=(
+packages_linux=(
     curl 
     fastfetch 
     fzf 
@@ -17,10 +17,19 @@ packages=(
     zsh 
 )
 
-
 # Install required packages
-sudo apt update -y
-sudo apt-get install -y "${packages[@]}"
+if [[ "$OSTYPE" == "linux-gnu"* ]]; then
+    sudo apt update -y
+    sudo apt-get install -y "${packages_linux[@]}"
+elif [[ "$OSTYPE" == "darwin"* ]]; then
+    /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+    brew bundle install --file install-configs/osx/Brewfile
+else 
+    echo "Unknown OS-Type...."
+    exit 1
+fi
+
+
 
 
 # set zsh as default shell 
@@ -41,8 +50,8 @@ mkdir -p "${HOME}/.config/ghostty"
 # config files in the system and their version in this repository
 declare -A config_files
 config_files["${HOME}/.zshrc"]="${zsh_config_dir}/.zshrc"
-config_files["${HOME}/.config/zsh-edit-select/config"]="${zsh_config_dir}/config-files/zsh-edit-select"
-config_files["${HOME}/.config/ghostty/config.ghostty"]="${zsh_config_dir}/config-files/config.ghostty"
+config_files["${HOME}/.config/zsh-edit-select/config"]="${zsh_config_dir}/install-configs/config-files/zsh-edit-select"
+config_files["${HOME}/.config/ghostty/config.ghostty"]="${zsh_config_dir}/install-configs/config-files/config.ghostty"
 
 for config in "${!config_files[@]}"; do
     echo "${config}"

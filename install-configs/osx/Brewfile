@@ -1,0 +1,9 @@
+brew curl 
+brew fastfetch 
+brew fzf 
+brew git 
+brew git-delta 
+brew vim 
+brew unzip 
+brew zip 
+brew zsh
