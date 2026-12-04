@@ -58,7 +58,6 @@ default_plugins=(
     spring
     ssh
     sudo
-    terraform
     timer
     tldr
     ubuntu
