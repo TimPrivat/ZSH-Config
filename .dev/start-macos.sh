@@ -2,7 +2,7 @@
 
 docker run -it --rm \
     --name macos \
-    -e "VERSION=15" \
+    -e "VERSION=26" \
     -e "AUDIO=Y" \
     -e "RAM_SIZE=16G" \
     -e "CPU_CORES=8" \
